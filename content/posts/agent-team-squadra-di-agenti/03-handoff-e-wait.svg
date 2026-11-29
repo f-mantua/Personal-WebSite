@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+  </defs>
+  <rect width="1000" height="620" rx="16" fill="#ffffff"/>
+  <text x="40" y="52" font-size="24" font-weight="700" fill="#0f172a">Un passaggio di mano, senza polling</text>
+  <text x="40" y="78" font-size="15" fill="#64748b">Il tester si mette in attesa: si risveglia solo quando arriva un messaggio nuovo.</text>
+
+  <!-- intestazioni -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="100" y="100" width="160" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="180" y="128" fill="#1e3a8a">dev-1 (Copilot)</text>
+    <rect x="420" y="100" width="160" height="44" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <text x="500" y="128" fill="#0f172a">server</text>
+    <rect x="740" y="100" width="160" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="820" y="128" fill="#7c2d12">tester (Copilot)</text>
+  </g>
+  <g stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="180" y1="144" x2="180" y2="560"/>
+    <line x1="500" y1="144" x2="500" y2="560"/>
+    <line x1="820" y1="144" x2="820" y2="560"/>
+  </g>
+
+  <!-- attesa del tester -->
+  <rect x="812" y="176" width="16" height="182" fill="#fde68a" stroke="#d97706"/>
+  <text x="840" y="270" font-size="13" fill="#b45309">stato: waiting</text>
+  <text x="840" y="288" font-size="13" fill="#b45309">nessun token speso</text>
+
+  <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="812" y1="180" x2="504" y2="180"/>
+    <line x1="180" y1="230" x2="496" y2="230"/>
+    <line x1="820" y1="410" x2="504" y2="410"/>
+    <line x1="820" y1="500" x2="184" y2="500"/>
+  </g>
+  <line x1="500" y1="355" x2="808" y2="355" stroke="#16a34a" stroke-width="2.2" marker-end="url(#g)"/>
+
+  <g font-size="13" fill="#0f172a">
+    <text x="520" y="172" >si mette in attesa (wait)</text>
+    <text x="196" y="222" >handoff al tester</text>
+    <text x="196" y="252" fill="#475569">"Login pronto" · ref: branch, commit</text>
+
+    <rect x="380" y="270" width="240" height="62" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="394" y="294" fill="#334155">salva il messaggio (immutabile)</text>
+    <text x="394" y="316" fill="#334155">+ ricevuta per tester</text>
+
+    <text x="526" y="346" fill="#15803d" font-weight="700">si sveglia: 1 messaggio nuovo</text>
+
+    <text x="526" y="402" >legge e conferma (ack)</text>
+    <rect x="380" y="424" width="240" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="394" y="449" fill="#334155">il messaggio risulta letto</text>
+
+    <text x="526" y="492" >aggiornamento a dev-1</text>
+    <text x="196" y="522" fill="#475569">"Test verdi, ho aperto la review"</text>
+  </g>
+
+  <text x="40" y="592" font-size="13" fill="#64748b">Il messaggio resta nell'inbox finché non arriva l'ack: se la sessione cade, non si perde nulla.</text>
+</svg>
