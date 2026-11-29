@@ -16,7 +16,7 @@ categories:
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
-Agent Team nasce da un lavoro vero. Dovevo portare la stessa modifica su 80 repository e l'ho fatto con
+Dovevo portare la stessa modifica su 80 repository, e l'ho fatto con
 tre sessioni di Copilot CLI, ognuna con un ruolo, che si passavano il lavoro scrivendo su un file
 Markdown. Ha funzionato, ma quel sistema era cucito su quel lavoro, e al prossimo avrei dovuto rifarlo da
 capo. Mi serviva un modo standard per far parlare le sessioni tra loro, lasciando le regole del processo
