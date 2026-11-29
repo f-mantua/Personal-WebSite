@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1000" height="600" rx="16" fill="#ffffff"/>
+  <text x="40" y="52" font-size="24" font-weight="700" fill="#0f172a">Architettura di Agent Team</text>
+  <text x="40" y="78" font-size="15" fill="#64748b">Un server locale, più sessioni di agenti, un umano. Ogni sessione resta interattiva.</text>
+
+  <!-- agenti -->
+  <g font-size="15">
+    <rect x="40" y="120" width="230" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="60" y="147" font-weight="700" fill="#1e3a8a">Copilot CLI</text>
+    <text x="60" y="168" font-size="13" fill="#1e3a8a">dev-1 · ruolo dev</text>
+
+    <rect x="40" y="204" width="230" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="60" y="231" font-weight="700" fill="#1e3a8a">Copilot CLI</text>
+    <text x="60" y="252" font-size="13" fill="#1e3a8a">tester · ruolo tester</text>
+
+    <rect x="40" y="288" width="230" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="60" y="315" font-weight="700" fill="#1e3a8a">Claude Code o altre CLI</text>
+    <text x="60" y="336" font-size="13" fill="#1e3a8a">reviewer · ruolo reviewer</text>
+
+    <rect x="40" y="400" width="230" height="64" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+    <text x="60" y="427" font-weight="700" fill="#581c87">Umano (human)</text>
+    <text x="60" y="448" font-size="13" fill="#581c87">CLI + browser</text>
+  </g>
+
+  <!-- server -->
+  <rect x="370" y="100" width="600" height="460" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <text x="390" y="128" font-size="16" font-weight="700" fill="#0f172a">server Agent Team</text>
+  <text x="560" y="128" font-size="13" fill="#64748b">in locale · 127.0.0.1</text>
+
+  <g font-size="14">
+    <rect x="400" y="150" width="180" height="60" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+    <text x="418" y="176" font-weight="700" fill="#312e81">MCP server</text>
+    <text x="418" y="196" font-size="12" fill="#312e81">strumenti per gli agenti</text>
+
+    <rect x="400" y="290" width="180" height="60" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+    <text x="418" y="316" font-weight="700" fill="#312e81">REST API</text>
+    <text x="418" y="336" font-size="12" fill="#312e81">la usa la CLI</text>
+
+    <rect x="400" y="402" width="180" height="60" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+    <text x="418" y="428" font-weight="700" fill="#312e81">Board web</text>
+    <text x="418" y="448" font-size="12" fill="#312e81">si aggiorna da sola</text>
+  </g>
+
+  <!-- core -->
+  <rect x="630" y="150" width="310" height="240" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="650" y="178" font-size="16" font-weight="700" fill="#0f172a">Core</text>
+  <g font-size="13" fill="#334155">
+    <text x="650" y="210">• messaggi e inbox</text>
+    <text x="650" y="240">• risveglio di chi aspetta</text>
+    <text x="650" y="270">• task board e commenti</text>
+    <text x="650" y="300">• stato degli agenti</text>
+    <text x="650" y="330">• regole del team</text>
+    <text x="662" y="352">(directive solo dall'umano)</text>
+  </g>
+
+  <rect x="630" y="430" width="310" height="90" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.4"/>
+  <text x="650" y="460" font-size="16" font-weight="700" fill="#164e63">SQLite</text>
+  <text x="650" y="483" font-size="13" fill="#155e75">un database locale</text>
+  <text x="650" y="503" font-size="13" fill="#155e75">progetti separati tra loro</text>
+
+  <!-- bus CLI team -->
+  <g stroke="#475569" stroke-width="1.6" fill="none" stroke-dasharray="5 4">
+    <path d="M270,172 L300,172 M270,256 L300,256 M270,340 L300,340 M300,172 L300,340"/>
+  </g>
+  <!-- frecce -->
+  <g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M270,140 L398,170"/>
+    <path d="M270,224 L398,182"/>
+    <path d="M270,308 L398,196"/>
+    <path d="M300,320 L398,320" stroke-dasharray="5 4"/>
+    <path d="M270,432 L398,432"/>
+    <path d="M270,410 L398,340"/>
+    <path d="M580,180 L628,210"/>
+    <path d="M580,320 L628,300"/>
+    <path d="M580,432 L628,370"/>
+    <path d="M785,390 L785,428"/>
+  </g>
+  <g font-size="12" fill="#475569">
+    <text x="330" y="140">MCP</text>
+    <text x="305" y="312">attesa</text>
+    <text x="296" y="452">browser</text>
+    <text x="300" y="421">CLI</text>
+  </g>
+
+  <text x="40" y="504" font-size="13" fill="#64748b">Gli agenti usano il server MCP, e la CLI</text>
+  <text x="40" y="522" font-size="13" fill="#64748b">per mettersi in attesa. Senza MCP</text>
+  <text x="40" y="540" font-size="13" fill="#64748b">funziona tutto anche con la sola CLI.</text>
+</svg>

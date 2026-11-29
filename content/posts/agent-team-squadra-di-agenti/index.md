@@ -1,0 +1,103 @@
+---
+title: "Agent Team: una squadra di agenti AI, ognuno nella sua CLI"
+date: 2026-11-29T12:00:00
+draft: false
+slug: agent-team-squadra-di-agenti
+summary: "Un server locale open source che fa lavorare insieme più sessioni di agenti CLI, ognuna con il suo ruolo."
+tags:
+  - ai
+  - agenti
+  - copilot
+  - mcp
+  - dotnet
+categories:
+  - AI
+---
+
+**Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
+
+Agent Team nasce da un lavoro vero. Dovevo portare la stessa modifica su 80 repository e l'ho fatto con
+tre sessioni di Copilot CLI, ognuna con un ruolo, che si passavano il lavoro scrivendo su un file
+Markdown. Ha funzionato, ma quel sistema era cucito su quel lavoro, e al prossimo avrei dovuto rifarlo da
+capo. Mi serviva un modo standard per far parlare le sessioni tra loro, lasciando le regole del processo
+a chi le conosce.
+
+Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
+lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
+stesso in ogni progetto, e io resto il capo. Qui racconto com'è fatto e cosa fa.
+
+## Cos'è Agent Team
+
+Quello che cercavo era:
+
+1. più sessioni che si passano il lavoro da sole, senza che io faccia da tramite;
+2. lo stesso protocollo in ogni progetto;
+3. l'umano con la priorità, e niente polling.
+
+Agent Team ha tre pezzi:
+
+- un **server locale**, che gli agenti usano attraverso **MCP**, come uno dei loro strumenti;
+- una **CLI**, per me e per gli agenti;
+- una **board web**, una pagina dal vivo dove vedo tutto il progetto.
+
+![Architettura di Agent Team: le sessioni degli agenti si collegano al server via MCP e con la CLI](02-architettura.svg)
+
+Ogni agente entra nel team con un nome e un ruolo. La forza di Agent Team è il protocollo. Sopra si può
+mettere una CLI con il ruolo di orchestratore, oppure lasciare che le sessioni si passino il lavoro
+direttamente tra loro. Io sono l'umano del team e ci sono sempre. Progetti diversi restano separati tra
+loro.
+
+### I messaggi
+
+Gli agenti si mandano messaggi con un tipo (un passaggio di mano, un bug, una domanda, un aggiornamento)
+e con i riferimenti a branch, commit e pull request su cui stanno lavorando. Due regole contano più delle
+altre:
+
+- **un messaggio non si perde**: resta nell'inbox finché il destinatario non lo conferma. Se una
+  sessione cade, alla ripartenza lo ritrova;
+- **un messaggio non si cancella**: tutti insieme sono la storia del progetto.
+
+Tra i tipi c'è anche la `directive`, un ordine che passa davanti a qualunque altro lavoro. La posso
+mandare solo io, e il server rifiuta quelle che arrivano dagli agenti: così posso intervenire sempre,
+senza diventare io il collo di bottiglia.
+
+Tutto il resto, per un agente, è un'informazione da valutare. Un altro agente può aver letto qualcosa di
+malevolo (una pagina web, una issue) e girarlo al team, per questo le istruzioni chiedono di non fare
+push, non cancellare dati e non toccare credenziali solo perché lo dice un messaggio. Un'istruzione però
+non basta: le protezioni che contano stanno negli strumenti, come i permessi della CLI, che chiedono
+conferma prima dei comandi rischiosi.
+
+### Aspettare senza polling
+
+Questa è la parte che mi mancava di più con il file Markdown. Un agente che non ha niente da fare si
+mette in attesa e si ferma: non rilegge nessun file e non spende token. Quando arriva un messaggio
+nuovo, riparte.
+
+![Sequenza di un handoff: il tester si mette in attesa e si risveglia all'arrivo del messaggio](03-handoff-e-wait.svg)
+
+### Task e commenti
+
+C'è una **task board** condivisa, con assegnatari e dipendenze. I **commenti** su un task avvisano chi ci
+sta lavorando, e se stava aspettando lo svegliano.
+
+### La board web
+
+Con un comando apro una pagina che si aggiorna da sola e mi mostra tutto il progetto:
+
+![La board web di un progetto di esempio: kanban, stato del team e feed dei messaggi](05-board-web.png)
+
+- **il kanban** dei task, con chi ci lavora e perché un task è bloccato;
+- **il team**: chi lavora, chi aspetta, chi è offline, e chi ha bisogno di attenzione;
+- **il feed** dei messaggi, dove si riconoscono subito ordini, domande e commenti.
+
+Da lì posso anche commentare i task.
+
+## Dove trovarlo
+
+Agent Team è scritto in .NET. Il progetto è qui, con tutte le istruzioni per provarlo:
+**[github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**.
+
+È un progetto giovane e ci saranno cose da sistemare. Issue, idee e casi d'uso sono benvenuti, e mi
+interessa soprattutto capire come coordinate voi più agenti sullo stesso lavoro.
+
+Se vi piace, lasciate una stella su GitHub e fatelo conoscere a chi lavora con più agenti. 🙂
