@@ -77,6 +77,10 @@ Questa è la parte che mi mancava di più con il file Markdown. Un agente che no
 mette in attesa e si ferma: non rilegge nessun file e non spende token. Quando arriva un messaggio
 nuovo, riparte.
 
+È anche la differenza con i subagent, che nascono per un compito, lo consegnano e muoiono. Qui invece un
+tester riceve il codice da testare, segnala i bug al dev e resta in attesa; il dev li corregge e gli ridà
+il codice. Le due sessioni si parlano finché il lavoro non è finito.
+
 ![Sequenza di un handoff: il tester si mette in attesa e si risveglia all'arrivo del messaggio](03-handoff-e-wait.svg)
 
 ### Task e commenti
