@@ -18,9 +18,9 @@ categories:
 
 Nell'ultimo periodo ho sperimentato parecchio la comunicazione tra diverse CLI di agenti. In un caso una
 sessione testava il codice scritto da un'altra. In un altro ne avevo tre in sequenza: una sviluppava, una
-seguiva build e pull request, una portava fino al rilascio. Il caso più grande è stato portare la stessa
-modifica su 80 repository, con tre sessioni di Copilot CLI che si passavano il lavoro scrivendo su un
-file Markdown.
+seguiva build e pull request, una portava fino al rilascio. Per farle parlare usavo un file Markdown
+condiviso: chiedevo alla prima sessione di scrivere il protocollo basato sul file e di darmi il prompt per
+la seconda.
 
 Ogni volta funzionava, ma ogni volta avevo inventato un protocollo nuovo, cucito su quel lavoro, che al
 progetto successivo andava rifatto da capo. Mi serviva un modo standard per far parlare le sessioni tra
