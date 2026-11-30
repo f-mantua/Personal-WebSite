@@ -16,11 +16,15 @@ categories:
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
-Dovevo portare la stessa modifica su 80 repository, e l'ho fatto con
-tre sessioni di Copilot CLI, ognuna con un ruolo, che si passavano il lavoro scrivendo su un file
-Markdown. Ha funzionato, ma quel sistema era cucito su quel lavoro, e al prossimo avrei dovuto rifarlo da
-capo. Mi serviva un modo standard per far parlare le sessioni tra loro, lasciando le regole del processo
-a chi le conosce.
+Nell'ultimo periodo ho sperimentato parecchio la comunicazione tra diverse CLI di agenti. In un caso una
+sessione testava il codice scritto da un'altra. In un altro ne avevo tre in sequenza: una sviluppava, una
+seguiva build e pull request, una portava fino al rilascio. Per farle parlare usavo un file Markdown
+condiviso: chiedevo alla prima sessione di scrivere il protocollo basato sul file e di darmi il prompt per
+la seconda.
+
+Ogni volta funzionava, ma ogni volta avevo inventato un protocollo nuovo, cucito su quel lavoro, che al
+progetto successivo andava rifatto da capo. Mi serviva un modo standard per far parlare le sessioni tra
+loro, lasciando le regole del processo a chi le conosce.
 
 Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
@@ -72,6 +76,10 @@ conferma prima dei comandi rischiosi.
 Questa è la parte che mi mancava di più con il file Markdown. Un agente che non ha niente da fare si
 mette in attesa e si ferma: non rilegge nessun file e non spende token. Quando arriva un messaggio
 nuovo, riparte.
+
+È anche la differenza con i subagent, che nascono per un compito, lo consegnano e muoiono. Qui invece un
+tester riceve il codice da testare, segnala i bug al dev e resta in attesa; il dev li corregge e gli ridà
+il codice. Le due sessioni si parlano finché il lavoro non è finito.
 
 ![Sequenza di un handoff: il tester si mette in attesa e si risveglia all'arrivo del messaggio](03-handoff-e-wait.svg)
 
