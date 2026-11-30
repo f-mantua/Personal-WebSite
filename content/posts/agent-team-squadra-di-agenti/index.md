@@ -16,11 +16,15 @@ categories:
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
-Dovevo portare la stessa modifica su 80 repository, e l'ho fatto con
-tre sessioni di Copilot CLI, ognuna con un ruolo, che si passavano il lavoro scrivendo su un file
-Markdown. Ha funzionato, ma quel sistema era cucito su quel lavoro, e al prossimo avrei dovuto rifarlo da
-capo. Mi serviva un modo standard per far parlare le sessioni tra loro, lasciando le regole del processo
-a chi le conosce.
+Nell'ultimo periodo ho sperimentato parecchio la comunicazione tra diverse CLI di agenti. In un caso una
+sessione testava il codice scritto da un'altra. In un altro ne avevo tre in sequenza: una sviluppava, una
+seguiva build e pull request, una portava fino al rilascio. Il caso più grande è stato portare la stessa
+modifica su 80 repository, con tre sessioni di Copilot CLI che si passavano il lavoro scrivendo su un
+file Markdown.
+
+Ogni volta funzionava, ma ogni volta avevo inventato un protocollo nuovo, cucito su quel lavoro, che al
+progetto successivo andava rifatto da capo. Mi serviva un modo standard per far parlare le sessioni tra
+loro, lasciando le regole del processo a chi le conosce.
 
 Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
