@@ -28,7 +28,7 @@ loro, lasciando le regole del processo a chi le conosce.
 
 Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
-stesso in ogni progetto, e io resto il capo. Qui racconto com'è fatto e cosa fa.
+stesso in ogni progetto, mentre l'umano resta il capo. Qui racconto com'è fatto e cosa fa.
 
 In una riga: **un protocollo di coordinamento, indipendente dalla CLI, per sessioni di agenti che vivono a
 lungo e collaborano sullo stesso progetto, con l'umano che ha sempre l'ultima parola.**
@@ -37,29 +37,29 @@ lungo e collaborano sullo stesso progetto, con l'umano che ha sempre l'ultima pa
 
 Quello che cercavo era:
 
-1. più sessioni che si passano il lavoro da sole, senza che io faccia da tramite;
+1. più sessioni che si passano il lavoro da sole, senza che l'umano faccia da tramite;
 2. lo stesso protocollo in ogni progetto;
 3. l'umano con la priorità, e niente polling.
 
 Agent Team ha tre pezzi:
 
 - un **server locale**, che gli agenti usano attraverso **MCP**, come uno dei loro strumenti;
-- una **CLI**, per me e per gli agenti;
-- una **board web**, una pagina dal vivo dove vedo tutto il progetto.
+- una **CLI**, per l'umano e per gli agenti;
+- una **board web**, una pagina dal vivo dove l'umano vede tutto il progetto.
 
 ![Architettura di Agent Team: le sessioni degli agenti si collegano al server via MCP e con la CLI](02-architettura.svg)
 
 Ogni agente entra nel team con un nome e un ruolo. La forza di Agent Team è il protocollo. Sopra si può
 mettere una CLI con il ruolo di orchestratore, oppure lasciare che le sessioni si passino il lavoro
-direttamente tra loro. Io sono l'umano del team e ci sono sempre. Progetti diversi restano separati tra
+direttamente tra loro. L'umano fa parte del team e c'è sempre. Progetti diversi restano separati tra
 loro.
 
 ### Sessioni vere, da qualunque CLI
 
-Nessun agente "padre" crea gli altri. Ogni sessione la apro io, nella CLI che preferisco, e resta una
-normale sessione interattiva: posso guardarla, scriverle, fermarla. Con un comando la faccio entrare nel
-team con un nome e un ruolo. Può restare attiva per ore, chiudersi e rientrare senza perdere il filo,
-perché il lavoro in sospeso la aspetta nell'inbox.
+Nessun agente "padre" crea gli altri. Ogni sessione la apre l'utente, nella CLI che preferisce, e resta
+una normale sessione interattiva, che l'utente può seguire, a cui può scrivere e che può fermare. Con
+un comando entra nel team con un nome e un ruolo. Può restare attiva per ore, chiudersi e rientrare senza
+perdere il filo, perché il lavoro in sospeso la aspetta nell'inbox.
 
 Il server si espone come strumento **MCP**, quindi non è legato a un vendor: nello stesso team possono
 lavorare agenti di CLI diverse, purché supportino MCP.
@@ -74,9 +74,9 @@ altre:
   sessione cade, alla ripartenza lo ritrova;
 - **un messaggio non si cancella**: tutti insieme sono la storia del progetto.
 
-Tra i tipi c'è anche la `directive`, un ordine che passa davanti a qualunque altro lavoro. La posso
-mandare solo io, e il server rifiuta quelle che arrivano dagli agenti: così posso intervenire sempre,
-senza diventare io il collo di bottiglia.
+Tra i tipi c'è anche la `directive`, un ordine che passa davanti a qualunque altro lavoro. Può
+mandarla solo l'umano, e il server rifiuta quelle che arrivano dagli agenti: così l'umano può intervenire
+sempre, senza diventare il collo di bottiglia.
 
 Tutto il resto, per un agente, è un'informazione da valutare. Un altro agente può aver letto qualcosa di
 malevolo (una pagina web, una issue) e girarlo al team, per questo le istruzioni chiedono di non fare
@@ -103,7 +103,7 @@ sta lavorando, e se stava aspettando lo svegliano.
 
 ### La board web
 
-Con un comando apro una pagina che si aggiorna da sola e mi mostra tutto il progetto:
+Con un comando si apre una pagina che si aggiorna da sola e mostra tutto il progetto:
 
 ![La board web di un progetto di esempio: kanban, stato del team e feed dei messaggi](05-board-web.png)
 
@@ -111,7 +111,7 @@ Con un comando apro una pagina che si aggiorna da sola e mi mostra tutto il prog
 - **il team**: chi lavora, chi aspetta, chi è offline, e chi ha bisogno di attenzione;
 - **il feed** dei messaggi, dove si riconoscono subito ordini, domande e commenti.
 
-Da lì posso anche commentare i task.
+Da lì l'umano può anche commentare i task.
 
 ## Quando usarlo
 
