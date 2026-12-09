@@ -16,26 +16,25 @@ categories:
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
-Nell'ultimo periodo ho sperimentato parecchio la comunicazione tra diverse CLI di agenti. In un caso una
-sessione testava il codice scritto da un'altra. In un altro ne avevo tre in sequenza: una sviluppava, una
-seguiva build e pull request, una portava fino al rilascio. Per farle parlare usavo un file Markdown
-condiviso: chiedevo alla prima sessione di scrivere il protocollo basato sul file e di darmi il prompt per
-la seconda.
+Chi lavora con più CLI di agenti sullo stesso progetto conosce lo scenario: una sessione testa il codice
+scritto da un'altra, oppure tre sessioni lavorano in sequenza, una sviluppa, una segue build e pull
+request, una porta fino al rilascio. Il modo più semplice per farle parlare è un file Markdown condiviso,
+con una sessione che scrive il protocollo e prepara il prompt per la successiva.
 
-Ogni volta funzionava, ma ogni volta avevo inventato un protocollo nuovo, cucito su quel lavoro, che al
-progetto successivo andava rifatto da capo. Mi serviva un modo standard per far parlare le sessioni tra
-loro, lasciando le regole del processo a chi le conosce.
+Funziona, ma ogni volta il protocollo è nuovo, cucito su quel lavoro, e al progetto successivo va rifatto
+da capo. Serve un modo standard per far parlare le sessioni tra loro, lasciando le regole del processo a
+chi le conosce.
 
-Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
+**[Agent Team](https://github.com/f-mantua/agent-team)** nasce da qui: un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
-stesso in ogni progetto, mentre l'umano resta il capo. Qui racconto com'è fatto e cosa fa.
+stesso in ogni progetto, mentre l'umano resta il capo. Di seguito com'è fatto e cosa fa.
 
 In una riga: **un protocollo di coordinamento, indipendente dalla CLI, per sessioni di agenti che vivono a
 lungo e collaborano sullo stesso progetto, con l'umano che ha sempre l'ultima parola.**
 
 ## Cos'è Agent Team
 
-Quello che cercavo era:
+Gli obiettivi sono tre:
 
 1. più sessioni che si passano il lavoro da sole, senza che l'umano faccia da tramite;
 2. lo stesso protocollo in ogni progetto;
@@ -86,7 +85,7 @@ conferma prima dei comandi rischiosi.
 
 ### Aspettare senza polling
 
-Questa è la parte che mi mancava di più con il file Markdown. Un agente che non ha niente da fare si
+È la parte che più mancava con il file Markdown condiviso. Un agente che non ha niente da fare si
 mette in attesa e si ferma: non rilegge nessun file e non spende token. Quando arriva un messaggio
 nuovo, riparte.
 
