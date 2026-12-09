@@ -48,8 +48,9 @@ Agent Team ha tre pezzi:
 ![Architettura di Agent Team: le sessioni degli agenti si collegano al server via MCP e con la CLI](02-architettura.svg)
 
 Ogni agente entra nel team con un nome e un ruolo. Sopra si può mettere una CLI con il ruolo di
-orchestratore, oppure lasciare che le sessioni si passino il lavoro direttamente tra loro. L'umano fa
-parte del team e c'è sempre.
+orchestratore, oppure lasciare che le sessioni si passino il lavoro direttamente tra loro. L'umano può
+intervenire in qualsiasi momento: scrivendo direttamente nella CLI di un agente, con la CLI di Agent
+Team o dalla board web.
 
 ### Sessioni indipendenti, da qualunque CLI
 
