@@ -30,6 +30,9 @@ Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un pi
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
 stesso in ogni progetto, e io resto il capo. Qui racconto com'è fatto e cosa fa.
 
+In una riga: **un protocollo di coordinamento, indipendente dalla CLI, per sessioni di agenti che vivono a
+lungo e collaborano sullo stesso progetto, con l'umano che ha sempre l'ultima parola.**
+
 ## Cos'è Agent Team
 
 Quello che cercavo era:
@@ -50,6 +53,17 @@ Ogni agente entra nel team con un nome e un ruolo. La forza di Agent Team è il 
 mettere una CLI con il ruolo di orchestratore, oppure lasciare che le sessioni si passino il lavoro
 direttamente tra loro. Io sono l'umano del team e ci sono sempre. Progetti diversi restano separati tra
 loro.
+
+### Sessioni vere, da qualunque CLI
+
+Nessun agente "padre" crea gli altri. Ogni sessione la apro io, nella CLI che preferisco, e resta una
+normale sessione interattiva: posso guardarla, scriverle, fermarla. Con un comando la faccio entrare nel
+team con un nome e un ruolo. Può restare attiva per ore, chiudersi e rientrare senza perdere il filo,
+perché il lavoro in sospeso la aspetta nell'inbox.
+
+Il server si espone come strumento **MCP**, quindi non è legato a un vendor: nello stesso team possono
+lavorare agenti di CLI diverse. Oggi l'ho provato con **GitHub Copilot CLI** e **Claude Code**, ma è
+pensato per qualunque CLI che supporti MCP.
 
 ### I messaggi
 
@@ -99,6 +113,12 @@ Con un comando apro una pagina che si aggiorna da sola e mi mostra tutto il prog
 - **il feed** dei messaggi, dove si riconoscono subito ordini, domande e commenti.
 
 Da lì posso anche commentare i task.
+
+## Quando usarlo
+
+Agent Team serve quando più sessioni devono collaborare a lungo sullo stesso progetto, magari con agenti
+diversi, e vuoi un protocollo unico, riutilizzabile e sotto il tuo controllo, invece di reinventarlo ogni
+volta. Per un compito singolo da delegare e chiudere, un subagent resta la scelta più semplice.
 
 ## Dove trovarlo
 
