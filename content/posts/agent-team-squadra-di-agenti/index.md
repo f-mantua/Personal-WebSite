@@ -62,8 +62,7 @@ team con un nome e un ruolo. Può restare attiva per ore, chiudersi e rientrare 
 perché il lavoro in sospeso la aspetta nell'inbox.
 
 Il server si espone come strumento **MCP**, quindi non è legato a un vendor: nello stesso team possono
-lavorare agenti di CLI diverse. Oggi l'ho provato con **GitHub Copilot CLI** e **Claude Code**, ma è
-pensato per qualunque CLI che supporti MCP.
+lavorare agenti di CLI diverse, purché supportino MCP.
 
 ### I messaggi
 
