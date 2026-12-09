@@ -24,32 +24,43 @@ la seconda.
 
 Ogni volta funzionava, ma ogni volta avevo inventato un protocollo nuovo, cucito su quel lavoro, che al
 progetto successivo andava rifatto da capo. Mi serviva un modo standard per far parlare le sessioni tra
-loro, lasciando le regole del processo a chi le conosce.
+loro.
 
 Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
-stesso in ogni progetto, e io resto il capo. Qui racconto com'è fatto e cosa fa.
-
+stesso in ogni progetto, mentre l'umano resta il capo. Qui racconto com'è fatto e cosa fa.
 ## Cos'è Agent Team
 
 Quello che cercavo era:
 
-1. più sessioni che si passano il lavoro da sole, senza che io faccia da tramite;
+1. più sessioni che si passano il lavoro da sole, senza che l'umano faccia da tramite;
 2. lo stesso protocollo in ogni progetto;
 3. l'umano con la priorità, e niente polling.
 
 Agent Team ha tre pezzi:
 
-- un **server locale**, che gli agenti usano attraverso **MCP**, come uno dei loro strumenti;
-- una **CLI**, per me e per gli agenti;
-- una **board web**, una pagina dal vivo dove vedo tutto il progetto.
+- un **server locale**, che gli agenti usano attraverso **MCP**, come uno dei loro strumenti. Salva
+  tutto in un database SQLite che può contenere più progetti, ognuno con il suo team, i suoi messaggi e
+  i suoi task;
+- una **CLI**, per l'umano e per gli agenti;
+- una **board web**, una pagina dal vivo dove l'umano vede tutto il progetto.
 
 ![Architettura di Agent Team: le sessioni degli agenti si collegano al server via MCP e con la CLI](02-architettura.svg)
 
-Ogni agente entra nel team con un nome e un ruolo. La forza di Agent Team è il protocollo. Sopra si può
-mettere una CLI con il ruolo di orchestratore, oppure lasciare che le sessioni si passino il lavoro
-direttamente tra loro. Io sono l'umano del team e ci sono sempre. Progetti diversi restano separati tra
-loro.
+Ogni agente entra nel team con un nome e un ruolo. Sopra si può mettere una CLI con il ruolo di
+orchestratore, oppure lasciare che le sessioni si passino il lavoro direttamente tra loro. L'umano può
+intervenire in qualsiasi momento: scrivendo direttamente nella CLI di un agente, con la CLI di Agent
+Team o dalla board web.
+
+### Sessioni indipendenti, da qualunque CLI
+
+Nessun agente "padre" crea gli altri. Ogni sessione la apre l'utente, nella CLI che preferisce, e resta
+una normale sessione interattiva, che l'utente può seguire, a cui può scrivere e che può fermare. Con
+un comando entra nel team con un nome e un ruolo. Può restare attiva per ore, chiudersi e rientrare senza
+perdere il filo, perché il lavoro in sospeso la aspetta nell'inbox.
+
+Il server si espone come strumento **MCP**, quindi non è legato a un vendor: nello stesso team possono
+lavorare agenti di CLI diverse, purché supportino MCP.
 
 ### I messaggi
 
@@ -61,15 +72,9 @@ altre:
   sessione cade, alla ripartenza lo ritrova;
 - **un messaggio non si cancella**: tutti insieme sono la storia del progetto.
 
-Tra i tipi c'è anche la `directive`, un ordine che passa davanti a qualunque altro lavoro. La posso
-mandare solo io, e il server rifiuta quelle che arrivano dagli agenti: così posso intervenire sempre,
-senza diventare io il collo di bottiglia.
-
-Tutto il resto, per un agente, è un'informazione da valutare. Un altro agente può aver letto qualcosa di
-malevolo (una pagina web, una issue) e girarlo al team, per questo le istruzioni chiedono di non fare
-push, non cancellare dati e non toccare credenziali solo perché lo dice un messaggio. Un'istruzione però
-non basta: le protezioni che contano stanno negli strumenti, come i permessi della CLI, che chiedono
-conferma prima dei comandi rischiosi.
+Tra i tipi c'è anche la `directive`, un ordine che passa davanti a qualunque altro lavoro. Può
+mandarla solo l'umano, e il server rifiuta quelle che arrivano dagli agenti: così l'umano può intervenire
+sempre, senza diventare il collo di bottiglia.
 
 ### Aspettare senza polling
 
@@ -90,7 +95,7 @@ sta lavorando, e se stava aspettando lo svegliano.
 
 ### La board web
 
-Con un comando apro una pagina che si aggiorna da sola e mi mostra tutto il progetto:
+Con un comando si apre una pagina che si aggiorna da sola e mostra tutto il progetto:
 
 ![La board web di un progetto di esempio: kanban, stato del team e feed dei messaggi](05-board-web.png)
 
@@ -98,14 +103,19 @@ Con un comando apro una pagina che si aggiorna da sola e mi mostra tutto il prog
 - **il team**: chi lavora, chi aspetta, chi è offline, e chi ha bisogno di attenzione;
 - **il feed** dei messaggi, dove si riconoscono subito ordini, domande e commenti.
 
-Da lì posso anche commentare i task.
+Da lì l'umano può anche commentare i task.
+
+## Quando usarlo
+
+Agent Team serve quando più sessioni devono collaborare a lungo sullo stesso progetto, magari con agenti
+diversi, e vuoi un protocollo unico, riutilizzabile e sotto il tuo controllo, invece di reinventarlo ogni
+volta. Per un compito singolo da delegare e chiudere, un subagent resta la scelta più semplice.
 
 ## Dove trovarlo
 
 Agent Team è scritto in .NET. Il progetto è qui, con tutte le istruzioni per provarlo:
 **[github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**.
 
-È un progetto giovane e ci saranno cose da sistemare. Issue, idee e casi d'uso sono benvenuti, e mi
-interessa soprattutto capire come coordinate voi più agenti sullo stesso lavoro.
+È un progetto giovane e ci saranno cose da sistemare. Issue, idee e casi d'uso sono benvenuti.
 
 Se vi piace, lasciate una stella su GitHub e fatelo conoscere a chi lavora con più agenti. 🙂
