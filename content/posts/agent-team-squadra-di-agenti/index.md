@@ -29,10 +29,6 @@ loro, lasciando le regole del processo a chi le conosce.
 Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
 stesso in ogni progetto, mentre l'umano resta il capo. Qui racconto com'è fatto e cosa fa.
-
-In una riga: **un protocollo di coordinamento, indipendente dalla CLI, per sessioni di agenti che vivono a
-lungo e collaborano sullo stesso progetto, con l'umano che ha sempre l'ultima parola.**
-
 ## Cos'è Agent Team
 
 Quello che cercavo era:
