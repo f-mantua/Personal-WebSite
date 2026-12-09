@@ -76,12 +76,6 @@ Tra i tipi c'è anche la `directive`, un ordine che passa davanti a qualunque al
 mandarla solo l'umano, e il server rifiuta quelle che arrivano dagli agenti: così l'umano può intervenire
 sempre, senza diventare il collo di bottiglia.
 
-Tutto il resto, per un agente, è un'informazione da valutare. Un altro agente può aver letto qualcosa di
-malevolo (una pagina web, una issue) e girarlo al team, per questo le istruzioni chiedono di non fare
-push, non cancellare dati e non toccare credenziali solo perché lo dice un messaggio. Un'istruzione però
-non basta: le protezioni che contano stanno negli strumenti, come i permessi della CLI, che chiedono
-conferma prima dei comandi rischiosi.
-
 ### Aspettare senza polling
 
 Questa è la parte che mi mancava di più con il file Markdown. Un agente che non ha niente da fare si
