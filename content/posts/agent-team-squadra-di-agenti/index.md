@@ -124,7 +124,6 @@ volta. Per un compito singolo da delegare e chiudere, un subagent resta la scelt
 Agent Team è scritto in .NET. Il progetto è qui, con tutte le istruzioni per provarlo:
 **[github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**.
 
-È un progetto giovane e ci saranno cose da sistemare. Issue, idee e casi d'uso sono benvenuti, e mi
-interessa soprattutto capire come coordinate voi più agenti sullo stesso lavoro.
+È un progetto giovane e ci saranno cose da sistemare. Issue, idee e casi d'uso sono benvenuti.
 
 Se vi piace, lasciate una stella su GitHub e fatelo conoscere a chi lavora con più agenti. 🙂
