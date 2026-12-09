@@ -39,18 +39,19 @@ Quello che cercavo era:
 
 Agent Team ha tre pezzi:
 
-- un **server locale**, che gli agenti usano attraverso **MCP**, come uno dei loro strumenti;
+- un **server locale**, che gli agenti usano attraverso **MCP**, come uno dei loro strumenti. Salva
+  tutto in un database SQLite che può contenere più progetti, ognuno con il suo team, i suoi messaggi e
+  i suoi task;
 - una **CLI**, per l'umano e per gli agenti;
 - una **board web**, una pagina dal vivo dove l'umano vede tutto il progetto.
 
 ![Architettura di Agent Team: le sessioni degli agenti si collegano al server via MCP e con la CLI](02-architettura.svg)
 
-Ogni agente entra nel team con un nome e un ruolo. La forza di Agent Team è il protocollo. Sopra si può
-mettere una CLI con il ruolo di orchestratore, oppure lasciare che le sessioni si passino il lavoro
-direttamente tra loro. L'umano fa parte del team e c'è sempre. Progetti diversi restano separati tra
-loro.
+Ogni agente entra nel team con un nome e un ruolo. Sopra si può mettere una CLI con il ruolo di
+orchestratore, oppure lasciare che le sessioni si passino il lavoro direttamente tra loro. L'umano fa
+parte del team e c'è sempre.
 
-### Sessioni vere, da qualunque CLI
+### Sessioni indipendenti, da qualunque CLI
 
 Nessun agente "padre" crea gli altri. Ogni sessione la apre l'utente, nella CLI che preferisce, e resta
 una normale sessione interattiva, che l'utente può seguire, a cui può scrivere e che può fermare. Con
