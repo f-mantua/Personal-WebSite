@@ -24,7 +24,7 @@ la seconda.
 
 Ogni volta funzionava, ma ogni volta avevo inventato un protocollo nuovo, cucito su quel lavoro, che al
 progetto successivo andava rifatto da capo. Mi serviva un modo standard per far parlare le sessioni tra
-loro, lasciando le regole del processo a chi le conosce.
+loro.
 
 Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
