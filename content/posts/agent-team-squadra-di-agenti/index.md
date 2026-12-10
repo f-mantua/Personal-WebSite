@@ -22,7 +22,7 @@ seguiva build e pull request, una portava fino al rilascio. Per farle parlare us
 condiviso: chiedevo alla prima sessione di scrivere il protocollo basato sul file e di darmi il prompt per
 la seconda.
 
-Ogni volta funzionava, ma ogni volta avevo inventato un protocollo nuovo, cucito su quel lavoro, che al
+Ogni volta scrivevo un nuovo protocollo, cucito su quel lavoro, che al
 progetto successivo andava rifatto da capo. Mi serviva un modo standard per far parlare le sessioni tra
 loro.
 
