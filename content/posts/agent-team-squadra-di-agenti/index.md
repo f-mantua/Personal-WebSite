@@ -16,7 +16,7 @@ categories:
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
-Nell'ultimo periodo ho sperimentato parecchio la comunicazione tra diverse CLI di agenti. In un caso una
+Nell'ultimo periodo ho sperimentato la comunicazione tra diverse CLI di agenti. In un caso una
 sessione testava il codice scritto da un'altra. In un altro ne avevo tre in sequenza: una sviluppava, una
 seguiva build e pull request, una portava fino al rilascio. Per farle parlare usavo un file Markdown
 condiviso: chiedevo alla prima sessione di scrivere il protocollo basato sul file e di darmi il prompt per
