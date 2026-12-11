@@ -111,6 +111,94 @@ Agent Team serve quando più sessioni devono collaborare a lungo sullo stesso pr
 diversi, e vuoi un protocollo unico, riutilizzabile e sotto il tuo controllo, invece di reinventarlo ogni
 volta. Per un compito singolo da delegare e chiudere, un subagent resta la scelta più semplice.
 
+## Provarlo in pochi minuti
+
+Servono due cose: il **server**, uno per computer, e il comando **`team`**. Nessuno dei due richiede
+.NET installato.
+
+### 1. Installare il comando `team`
+
+Su Linux, macOS e WSL:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/f-mantua/agent-team/main/install.sh | sh
+```
+
+Su Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/f-mantua/agent-team/main/install.ps1 | iex
+```
+
+### 2. Avviare il server
+
+Con Docker resta in background e riparte da solo:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/f-mantua/agent-team/main/compose.yaml
+docker compose up -d
+team health        # ok · server … · http://127.0.0.1:5199
+```
+
+In alternativa si può lanciare `team serve` in un terminale dedicato. In ogni caso il server non va
+mai avviato dentro la sessione di un agente: deve sopravvivere a tutte le sessioni.
+
+### 3. Preparare il progetto
+
+Nella cartella del progetto:
+
+```bash
+team init --name shop    # crea .team/config.json, .mcp.json e TEAM.md
+team watch               # in un altro terminale: mostra tutto il traffico
+```
+
+`TEAM.md` contiene le istruzioni per gli agenti, `.mcp.json` collega le CLI al server. Al primo
+avvio la CLI chiede di approvare il server MCP `agent-team`: Claude Code lo propone all'apertura,
+Copilot CLI chiede di considerare attendibile la cartella.
+
+### 4. Far entrare gli agenti
+
+Si apre ogni agente nella cartella del progetto, ognuno nel suo terminale, e gli si dice:
+
+> Leggi TEAM.md. Sei dev-1, ruolo dev.
+
+> Leggi TEAM.md. Sei tester, ruolo tester.
+
+Da qui gli agenti usano gli strumenti MCP da soli. Gli stessi comandi esistono anche nella CLI, e
+sono utili per capire cosa succede dietro le quinte.
+
+### Un esempio: dev e tester
+
+Il dev finisce il login e lo passa al tester, con branch e commit:
+
+```bash
+team --as dev-1 send tester "Login pronto" --type handoff --ref branch:feat/login --ref commit:a1b2c3d
+```
+
+Il tester, intanto, aspettava in background senza consumare token. Il messaggio lo sveglia, lui lo
+legge e lo conferma:
+
+```bash
+team --as tester wait --timeout 600
+team --as tester inbox --ack
+```
+
+Se trova un bug, lo rimanda al dev con `--type bug` e torna in attesa. Il giro continua finché il
+lavoro non è finito.
+
+### E l'umano
+
+```bash
+team send dev-1 "Prima il logout" --type directive   # un ordine che passa davanti a tutto
+team send @all "Rilascio alle 18" --type directive   # a tutto il team
+team task add "Login" --assign dev-1                 # un task sulla board
+team task comment T-1 "Copri anche l'ISBN vuoto"     # avvisa chi ci lavora
+team board --web                                     # apre la board nel browser
+```
+
+L'elenco completo dei comandi, gli strumenti MCP e la specifica del protocollo sono nel README del
+repository.
+
 ## Dove trovarlo
 
 Agent Team è scritto in .NET. Il progetto è qui, con tutte le istruzioni per provarlo:
