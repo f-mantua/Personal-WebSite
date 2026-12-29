@@ -15,9 +15,10 @@ categories:
   - AI
 ---
 
-> **Aggiornamento, dicembre 2026.** Questo articolo racconta la prima versione di Agent Team. Nel
-> frattempo è cresciuto, e con lui il mio modo di lavorare: lo racconto in fondo, in
-> [Come lavoro oggi con l'AI](#come-lavoro-oggi). I comandi qui sotto sono aggiornati alla versione 0.3.0.
+> **Aggiornamento, dicembre 2026.** Questo articolo racconta la prima versione di Agent Team. Da allora
+> sono arrivati l'avvio automatico del team con `team up`, il supporto a Codex, una console da terminale,
+> l'accesso dal telefono e il controllo dei consumi. I comandi qui sotto sono aggiornati alla versione
+> 0.3.0; per tutto il resto c'è il [README](https://github.com/f-mantua/agent-team#readme).
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
@@ -218,29 +219,6 @@ team board --web --write                             # anche per creare, assegna
 
 L'elenco completo dei comandi, gli strumenti MCP e la specifica del protocollo sono nel README del
 repository.
-
-## Come lavoro oggi con l'AI {#come-lavoro-oggi}
-
-Dopo la prima versione mi sono divertito un po' ad arricchire lo strumento. Il punto di partenza è sempre
-un'idea, anche solo abbozzata. Non scrivo subito codice e non lo chiedo: la elaboro direttamente con
-l'AI, che mi fa domande, propone alternative e trova i casi a cui non avevo pensato.
-
-Quando l'idea regge, il giro è questo:
-
-1. **l'architect** la trasforma in una specifica, che leggo e approvo prima che si scriva codice;
-2. **i dev** la realizzano, partendo dai test;
-3. **il tester** prova a romperla e rimanda indietro i bug;
-4. **il reviewer** rilegge tutto;
-5. **io** decido se entra nel progetto.
-
-Architect, dev, tester e reviewer sono tutti agenti, e si passano il lavoro con Agent Team. In pratica
-lo strumento è cresciuto usando se stesso, e molte novità rispondono a un problema di questo modo di
-lavorare. Gli agenti si fermavano ad aspettare un mio permesso mentre non ero al computer: ora posso
-rispondere dal telefono. Aprire un terminale per ognuno era scomodo: ora il team parte con un comando.
-Non era chiaro quanto consumassero: ora ci sono stime e limiti.
-
-Il mio lavoro si è spostato: meno tempo a scrivere codice, più tempo a spiegare bene cosa voglio, a fare
-domande e a decidere. L'AI è veloce a costruire, ma cosa costruire, e quando fermarsi, resta una scelta mia.
 
 ## Dove trovarlo
 
