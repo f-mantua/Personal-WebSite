@@ -1,6 +1,7 @@
 ---
 title: "Agent Team: una squadra di agenti AI, ognuno nella sua CLI"
 date: 2026-11-29T12:00:00
+lastmod: 2026-12-29T12:00:00
 draft: false
 slug: agent-team-squadra-di-agenti
 summary: "Un server locale open source che fa lavorare insieme più sessioni di agenti CLI, ognuna con il suo ruolo."
@@ -13,6 +14,11 @@ tags:
 categories:
   - AI
 ---
+
+> **Aggiornamento, dicembre 2026.** Questo articolo racconta la prima versione di Agent Team. Da allora
+> sono arrivati l'avvio automatico del team con `team up`, il supporto a Codex, una console da terminale,
+> l'accesso dal telefono e il controllo dei consumi. I comandi qui sotto sono aggiornati alla versione
+> 0.3.0; per tutto il resto c'è il [README](https://github.com/f-mantua/agent-team#readme).
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
@@ -29,6 +35,7 @@ loro.
 Così ho scritto **[Agent Team](https://github.com/f-mantua/agent-team)**, un piccolo server locale che fa
 lavorare insieme più sessioni di agenti CLI. Si scambiano il lavoro da sole, con un protocollo che è lo
 stesso in ogni progetto, mentre l'umano resta il capo. Qui racconto com'è fatto e cosa fa.
+
 ## Cos'è Agent Team
 
 Quello che cercavo era:
@@ -103,7 +110,7 @@ Con un comando si apre una pagina che si aggiorna da sola e mostra tutto il prog
 - **il team**: chi lavora, chi aspetta, chi è offline, e chi ha bisogno di attenzione;
 - **il feed** dei messaggi, dove si riconoscono subito ordini, domande e commenti.
 
-Da lì l'umano può anche commentare i task.
+Con un link di scrittura l'umano può anche creare, assegnare e commentare i task.
 
 ## Quando usarlo
 
@@ -137,10 +144,13 @@ Con Docker resta in background e riparte da solo:
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/f-mantua/agent-team/main/compose.yaml
 docker compose up -d
-team health        # ok · server … · http://127.0.0.1:5199
+export AGENT_TEAM_SERVER=https://127.0.0.1:5199        # in ogni terminale che si usa
+team admin import-compose --server "$AGENT_TEAM_SERVER"  # collega il comando team al server
+team health
 ```
 
-In alternativa si può lanciare `team serve` in un terminale dedicato. In ogni caso il server non va
+In alternativa si può lanciare `team serve` in un terminale dedicato: in quel caso `export` e
+`import-compose` non servono. In ogni caso il server non va
 mai avviato dentro la sessione di un agente: deve sopravvivere a tutte le sessioni.
 
 ### 3. Preparare il progetto
@@ -158,14 +168,24 @@ Copilot CLI chiede di considerare attendibile la cartella.
 
 ### 4. Far entrare gli agenti
 
-Si apre ogni agente nella cartella del progetto, ognuno nel suo terminale, e gli si dice:
+Ogni agente si iscrive una volta sola, con un invito monouso:
+
+```bash
+team invite dev-1 --role dev | team join dev-1 --role dev --cli claude --invite-stdin
+team invite tester --role tester | team join tester --role tester --cli copilot --invite-stdin
+```
+
+Poi si apre ogni agente nella cartella del progetto, ognuno nel suo terminale, e gli si dice:
 
 > Leggi TEAM.md. Sei dev-1, ruolo dev.
 
 > Leggi TEAM.md. Sei tester, ruolo tester.
 
-Da qui gli agenti usano gli strumenti MCP da soli. Gli stessi comandi esistono anche nella CLI, e
-sono utili per capire cosa succede dietro le quinte.
+Da qui gli agenti lavorano da soli, con gli strumenti MCP o con la CLI. I comandi della CLI sono utili
+anche per capire cosa succede dietro le quinte.
+
+In alternativa `team up` iscrive e avvia da solo gli agenti descritti in `.team/agents.json`, e li
+risveglia quando arriva un messaggio. Il README spiega come configurarlo.
 
 ### Un esempio: dev e tester
 
@@ -193,7 +213,8 @@ team send dev-1 "Prima il logout" --type directive   # un ordine che passa davan
 team send @all "Rilascio alle 18" --type directive   # a tutto il team
 team task add "Login" --assign dev-1                 # un task sulla board
 team task comment T-1 "Copri anche l'ISBN vuoto"     # avvisa chi ci lavora
-team board --web                                     # apre la board nel browser
+team board --web                                     # apre la board nel browser, in sola lettura
+team board --web --write                             # anche per creare, assegnare e commentare i task
 ```
 
 L'elenco completo dei comandi, gli strumenti MCP e la specifica del protocollo sono nel README del
