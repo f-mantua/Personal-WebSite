@@ -15,10 +15,9 @@ categories:
   - AI
 ---
 
-> **Aggiornamento, dicembre 2026.** Questo articolo racconta la prima versione di Agent Team. Da allora
-> sono arrivati l'avvio automatico del team con `team up`, il supporto a Codex, una console da terminale,
-> l'accesso dal telefono e il controllo dei consumi. I comandi qui sotto sono aggiornati alla versione
-> 0.3.0; per tutto il resto c'è il [README](https://github.com/f-mantua/agent-team#readme).
+> **Aggiornamento, dicembre 2026.** Questo articolo racconta la prima versione di Agent Team. Nel
+> frattempo mi sono divertito ad arricchirlo: in fondo racconto [com'è cresciuto](#comè-cresciuto). I
+> comandi qui sotto sono aggiornati alla versione 0.3.0.
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
@@ -219,6 +218,28 @@ team board --web --write                             # anche per creare, assegna
 
 L'elenco completo dei comandi, gli strumenti MCP e la specifica del protocollo sono nel README del
 repository.
+
+## Com'è cresciuto {#comè-cresciuto}
+
+Dopo la prima versione mi sono divertito un po' ad arricchire lo strumento. Partivo da un'idea, spesso da
+qualcosa che mi dava fastidio mentre lo usavo, e la elaboravo direttamente con l'AI. Da lì sono nate
+nuove funzionalità, ma anche uno strumento più robusto.
+
+Le novità principali:
+
+- **il team si avvia da solo**: con `team up` non devo più aprire un terminale per ogni agente. Chi non
+  ha niente da fare aspetta senza consumare token;
+- **anche Codex** può entrare nel team, accanto a Claude Code e Copilot CLI;
+- **una console da terminale**, per seguire gli agenti e rispondere alle loro richieste di permesso;
+- **una board web più completa**, da cui rispondere alle domande e gestire i task, anche dal telefono
+  sulla propria rete privata;
+- **i consumi sotto controllo**, con token e costi stimati per agente e limiti orari e giornalieri.
+
+L'irrobustimento si vede meno, ma conta altrettanto: gli agenti entrano solo con un invito, le sessioni
+scadono e si possono revocare, e fuori dal proprio computer il server accetta solo connessioni cifrate.
+
+La parte più divertente è che Agent Team ormai lo sviluppo con Agent Team: un architect, due dev, un
+tester e un reviewer, tutti agenti. Le idee e le decisioni restano mie.
 
 ## Dove trovarlo
 
