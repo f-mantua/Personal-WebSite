@@ -16,8 +16,8 @@ categories:
 ---
 
 > **Aggiornamento, dicembre 2026.** Questo articolo racconta la prima versione di Agent Team. Nel
-> frattempo mi sono divertito ad arricchirlo: in fondo racconto [com'è cresciuto](#comè-cresciuto). I
-> comandi qui sotto sono aggiornati alla versione 0.3.0.
+> frattempo è cresciuto, e con lui il mio modo di lavorare: lo racconto in fondo, in
+> [Come lavoro oggi con l'AI](#come-lavoro-oggi). I comandi qui sotto sono aggiornati alla versione 0.3.0.
 
 **Il codice è su GitHub: [github.com/f-mantua/agent-team](https://github.com/f-mantua/agent-team)**
 
@@ -219,27 +219,28 @@ team board --web --write                             # anche per creare, assegna
 L'elenco completo dei comandi, gli strumenti MCP e la specifica del protocollo sono nel README del
 repository.
 
-## Com'è cresciuto {#comè-cresciuto}
+## Come lavoro oggi con l'AI {#come-lavoro-oggi}
 
-Dopo la prima versione mi sono divertito un po' ad arricchire lo strumento. Partivo da un'idea, spesso da
-qualcosa che mi dava fastidio mentre lo usavo, e la elaboravo direttamente con l'AI. Da lì sono nate
-nuove funzionalità, ma anche uno strumento più robusto.
+Dopo la prima versione mi sono divertito un po' ad arricchire lo strumento. Il punto di partenza è sempre
+un'idea, anche solo abbozzata. Non scrivo subito codice e non lo chiedo: la elaboro direttamente con
+l'AI, che mi fa domande, propone alternative e trova i casi a cui non avevo pensato.
 
-Le novità principali:
+Quando l'idea regge, il giro è questo:
 
-- **il team si avvia da solo**: con `team up` non devo più aprire un terminale per ogni agente. Chi non
-  ha niente da fare aspetta senza consumare token;
-- **anche Codex** può entrare nel team, accanto a Claude Code e Copilot CLI;
-- **una console da terminale**, per seguire gli agenti e rispondere alle loro richieste di permesso;
-- **una board web più completa**, da cui rispondere alle domande e gestire i task, anche dal telefono
-  sulla propria rete privata;
-- **i consumi sotto controllo**, con token e costi stimati per agente e limiti orari e giornalieri.
+1. **l'architect** la trasforma in una specifica, che leggo e approvo prima che si scriva codice;
+2. **i dev** la realizzano, partendo dai test;
+3. **il tester** prova a romperla e rimanda indietro i bug;
+4. **il reviewer** rilegge tutto;
+5. **io** decido se entra nel progetto.
 
-L'irrobustimento si vede meno, ma conta altrettanto: gli agenti entrano solo con un invito, le sessioni
-scadono e si possono revocare, e fuori dal proprio computer il server accetta solo connessioni cifrate.
+Architect, dev, tester e reviewer sono tutti agenti, e si passano il lavoro con Agent Team. In pratica
+lo strumento è cresciuto usando se stesso, e molte novità rispondono a un problema di questo modo di
+lavorare. Gli agenti si fermavano ad aspettare un mio permesso mentre non ero al computer: ora posso
+rispondere dal telefono. Aprire un terminale per ognuno era scomodo: ora il team parte con un comando.
+Non era chiaro quanto consumassero: ora ci sono stime e limiti.
 
-La parte più divertente è che Agent Team ormai lo sviluppo con Agent Team: un architect, due dev, un
-tester e un reviewer, tutti agenti. Le idee e le decisioni restano mie.
+Il mio lavoro si è spostato: meno tempo a scrivere codice, più tempo a spiegare bene cosa voglio, a fare
+domande e a decidere. L'AI è veloce a costruire, ma cosa costruire, e quando fermarsi, resta una scelta mia.
 
 ## Dove trovarlo
 
